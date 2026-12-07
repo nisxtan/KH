@@ -10,6 +10,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import AnimatedText from "@/components/ui/AnimatedText";
 import SacredGeometry from "@/components/ui/SacredGeometry";
+import { SITE_ALTERNATE_NAMES, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 type Settings = Record<string, string>;
 
@@ -104,26 +105,43 @@ export default function Home() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "Kiran Handicraft Enterprises",
-            "image": "https://kiranhandicraftenterprises.com.np/logo.png",
-            "description": "Leading wholesaler and manufacturer of elite hand-carved metal statues and Buddhist crafts.",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "Boudha-6, Stupa",
-              "addressLocality": "Kathmandu",
-              "addressRegion": "Bagmati",
-              "postalCode": "44600",
-              "addressCountry": "NP"
-            },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": 27.7215,
-              "longitude": 85.3620
-            },
-            "url": "https://kiranhandicraftenterprises.com.np",
-            "telephone": "01-4916351",
-            "priceRange": "$$$"
+            "@graph": [
+              {
+                "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
+                "url": `${SITE_URL}/`,
+                "name": SITE_NAME,
+                "alternateName": SITE_ALTERNATE_NAMES,
+                "inLanguage": locale,
+                "publisher": {
+                  "@id": `${SITE_URL}/#organization`
+                }
+              },
+              {
+                "@type": "LocalBusiness",
+                "@id": `${SITE_URL}/#organization`,
+                "name": SITE_NAME,
+                "image": `${SITE_URL}/logo.png`,
+                "logo": `${SITE_URL}/logo.png`,
+                "description": "Leading wholesaler and manufacturer of elite hand-carved metal statues and Buddhist crafts.",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": "Boudha-6, Stupa",
+                  "addressLocality": "Kathmandu",
+                  "addressRegion": "Bagmati",
+                  "postalCode": "44600",
+                  "addressCountry": "NP"
+                },
+                "geo": {
+                  "@type": "GeoCoordinates",
+                  "latitude": 27.7215,
+                  "longitude": 85.3620
+                },
+                "url": `${SITE_URL}/`,
+                "telephone": "01-4916351",
+                "priceRange": "$$$"
+              }
+            ]
           })
         }}
       />

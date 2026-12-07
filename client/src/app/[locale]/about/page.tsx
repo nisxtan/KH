@@ -5,6 +5,50 @@ import { getTranslations } from 'next-intl/server';
 import HoverCard from "@/components/ui/HoverCard";
 import AnimatedText from "@/components/ui/AnimatedText";
 import SacredGeometry from "@/components/ui/SacredGeometry";
+import { Metadata } from "next";
+import { SITE_NAME, buildAlternates, getLocalizedUrl } from "@/lib/seo";
+
+const aboutTitles: Record<string, string> = {
+  en: 'About Us',
+  ne: 'हाम्रो बारेमा',
+  zh: '关于我们',
+  de: 'Über uns',
+  fr: 'À propos',
+  es: 'Sobre nosotros',
+};
+
+const aboutDescriptions: Record<string, string> = {
+  en: 'Learn about Kiran Handicraft Enterprises, founded in 1988 in Boudha, Kathmandu — master artisans crafting hand-carved Himalayan metal statues.',
+  ne: 'सन् १९८८ मा बौद्ध, काठमाडौंमा स्थापित किरण हस्तकला उद्योग र हाम्रा कालिगढहरूको परम्पराबारे जान्नुहोस्।',
+  zh: '了解1988年创立于加德满都博达哈的基兰手工艺品企业，以及制作喜马拉雅手工金属雕像的大师级工匠。',
+  de: 'Erfahren Sie mehr über Kiran Handicraft Enterprises, gegründet 1988 in Boudha, Kathmandu.',
+  fr: 'Découvrez Kiran Handicraft Enterprises, fondée en 1988 à Boudha, Katmandou.',
+  es: 'Conoce Kiran Handicraft Enterprises, fundada en 1988 en Boudha, Katmandú.',
+};
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const title = aboutTitles[locale] || aboutTitles.en;
+  const description = aboutDescriptions[locale] || aboutDescriptions.en;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      url: getLocalizedUrl(locale, '/about'),
+      siteName: SITE_NAME,
+      locale,
+      type: 'website',
+    },
+    alternates: buildAlternates(locale, '/about'),
+  };
+}
 
 async function getSettings(locale: string) {
   try {

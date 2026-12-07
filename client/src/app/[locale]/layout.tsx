@@ -10,12 +10,13 @@ import Navbar from "@/components/layout/Navbar";
 import ConditionalFooter from "@/components/layout/ConditionalFooter";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import PageTransition from "@/components/ui/PageTransition";
+import { SITE_NAME, SITE_URL, buildAlternates, getLocalizedUrl } from "@/lib/seo";
 
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const titles: Record<string, string> = {
-    en: 'Kiran Handicraft Enterprises | Elite Hand-Carved Statues in Boudha, KTM, Nepal',
+    en: 'Kiran Handicraft Enterprises | Hand-Carved Statues Nepal',
     ne: 'किरण हस्तकला उद्योग | बौद्ध, काठमाडौंका दिव्य मूर्तिहरू',
     zh: '基兰手工艺品企业 | 尼泊尔神圣雕像',
     de: 'Kiran Kunsthandwerk | Göttliche handgemeißelte Statuen aus Nepal',
@@ -23,16 +24,24 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     es: 'Kiran Artesanías | Estatuas sagradas talladas a mano de Nepal',
   };
   const descs: Record<string, string> = {
-    en: 'Discover Kiran Handicraft Enterprises in Boudha, Kathmandu, Nepal. We are the leading wholesaler and manufacturer of elite hand-carved metal statues, Buddhist crafts, and ritual art.',
+    en: 'Discover Kiran Handicraft Enterprises in Boudha, Kathmandu, Nepal. Leading wholesaler and manufacturer of hand-carved metal statues, Buddhist crafts, and ritual art.',
     ne: 'बौद्ध, काठमाडौंमा हिमाली हस्तकलाको प्राचीन परम्परामा मास्टर कालिगढहरूद्वारा बनाइएको उत्कृष्ट हस्तनिर्मित धातुका मूर्तिहरू र अनुष्ठान कला।',
     zh: '由加德满都博达哈的工艺大师按照喜马拉雅传统手工艺制作的精美手雕金属雕像和仪式艺术品。',
     de: 'Erlesene handgefertigte Metallstatuen und rituelle Kunst, hergestellt von nepalesischen Kunsthandwerkern in Boudha, Kathmandu.',
     fr: 'Statues en métal et art rituel de qualité supérieure, sculptés à la main par des maîtres artisans à Boudha, Katmandou.',
     es: 'Estatuas de metal de alta calidad talladas a mano y arte ritual creado por maestros artesanos en Boudha, Katmandú.',
   };
+  const pageTitle = titles[locale] || titles.en;
+  const pageDesc = descs[locale] || descs.en;
+  const pageUrl = getLocalizedUrl(locale);
+
   return {
-    title: titles[locale] || titles.en,
-    description: descs[locale] || descs.en,
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: pageTitle,
+      template: `%s | ${SITE_NAME}`,
+    },
+    description: pageDesc,
     keywords: [
       'Kiran Handicraft Enterprises',
       'Handicraft in Boudha',
@@ -45,10 +54,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       'Lost Wax Casting Nepal'
     ],
     openGraph: {
-      title: titles[locale] || titles.en,
-      description: descs[locale] || descs.en,
-      url: 'https://kiranhandicraftenterprises.com.np',
-      siteName: 'Kiran Handicraft Enterprises',
+      title: pageTitle,
+      description: pageDesc,
+      url: pageUrl,
+      siteName: SITE_NAME,
       images: [
         {
           url: '/logo.png',
@@ -62,13 +71,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     twitter: {
       card: 'summary_large_image',
-      title: titles[locale] || titles.en,
-      description: descs[locale] || descs.en,
+      title: pageTitle,
+      description: pageDesc,
       images: ['/logo.png'],
     },
-    alternates: {
-      canonical: 'https://kiranhandicraftenterprises.com.np',
-    },
+    alternates: buildAlternates(locale),
     icons: {
       icon: '/logo.png',
     },

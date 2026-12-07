@@ -5,7 +5,8 @@ export const routing = defineRouting({
   // A list of all locales that are supported
   locales: ['en', 'fr', 'zh', 'de', 'es', 'ne'], // English, French, Chinese, German, Spanish, Nepali
   // Used when no locale matches
-  defaultLocale: 'en'
+  defaultLocale: 'en',
+  localePrefix: 'as-needed'
 });
 
 // Lightweight wrappers around Next.js' navigation APIs

@@ -127,7 +127,7 @@ export default function Navbar() {
               <img src="/logo.png" alt="Kiran Handicraft Logo" className="w-full h-full object-cover" />
             </div>
             <div className="flex flex-col max-w-[110px] xs:max-w-[130px] sm:max-w-none">
-              <h1 className="text-[9px] sm:text-base md:text-xl font-extrabold tracking-tight uppercase leading-tight line-clamp-2 sm:line-clamp-none text-ivory">{siteName}</h1>
+              <span className="text-[9px] sm:text-base md:text-xl font-extrabold tracking-tight uppercase leading-tight line-clamp-2 sm:line-clamp-none text-ivory">{siteName}</span>
               <p className="text-[7px] md:text-[9.5px] font-semibold uppercase tracking-[0.25em] leading-none mt-1 sm:block hidden text-gold">{tagline}</p>
             </div>
           </Link>
